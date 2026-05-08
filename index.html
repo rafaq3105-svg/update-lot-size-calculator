@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Lot Size Calculator Pro</title>
+</head>
+<body>
+<!-- ══════════════════════════════════════════════
+     AUTH OVERLAY — Login / Signup / Credits
+══════════════════════════════════════════════ -->
+<style>
+/* ── AUTH OVERLAY ── */
+#auth-overlay{position:fixed;inset:0;background:rgba(10,16,24,0.82);backdrop-filter:blur(8px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-box{background:#fff;border-radius:20px;padding:36px 32px;width:100%;max-width:420px;box-shadow:0 8px 40px rgba(0,0,0,0.22);position:relative}
+.auth-logo{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.auth-logo-box{width:42px;height:42px;background:linear-gradient(135deg,#E09420,#8B5A0A);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.auth-logo-box svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
+.auth-title{font-size:18px;font-weight:800;color:#0F1923;letter-spacing:-0.4px}
+.auth-title span{color:#E09420}
+.auth-sub{font-size:10.5px;color:#7A8FA6;font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.auth-heading{font-size:22px;font-weight:800;color:#0F1923;margin-bottom:6px;letter-spacing:-0.5px}
+.auth-desc{font-size:13px;color:#4A5A6E;margin-bottom:22px;line-height:1.5}
+.auth-field{margin-bottom:14px}
+.auth-field label{display:block;font-size:11.5px;font-weight:700;color:#4A5A6E;margin-bottom:6px;letter-spacing:0.2px}
+.auth-field input{width:100%;background:#F5F8FC;border:1.5px solid #D0DAE8;border-radius:10px;padding:11px 14px;color:#0F1923;font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
+.auth-field input:focus{border-color:#E09420;background:#fff;box-shadow:0 0 0 3px rgba(224,148,32,0.15)}
+.auth-btn{width:100%;margin-top:6px;padding:13px 16px;border-radius:11px;border:none;background:linear-gradient(135deg,#E09420,#8B5A0A);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.3px;transition:opacity 0.15s,transform 0.1s;box-shadow:0 2px 8px rgba(196,127,23,0.35)}
+.auth-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.auth-btn:active{transform:translateY(0)}
+.auth-switch{text-align:center;margin-top:16px;font-size:12.5px;color:#7A8FA6}
+.auth-switch a{color:#C47F17;font-weight:700;cursor:pointer;text-decoration:none}
+.auth-switch a:hover{text-decoration:underline}
+.auth-free-badge{background:linear-gradient(135deg,#E6F7F0,#D0F0E4);border:1.5px solid rgba(14,122,74,0.25);border-radius:12px;padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.auth-free-icon{font-size:22px}
+.auth-free-text{font-size:12.5px;color:#0E7A4A;font-weight:600;line-height:1.4}
+.auth-free-text strong{font-size:14px}
+.auth-err{background:#FEF0F0;border:1.5px solid rgba(192,40,42,0.25);border-radius:9px;padding:10px 14px;font-size:12.5px;color:#C0282A;margin-bottom:14px;display:none;font-weight:600}
+
+/* ── CREDITS EXHAUSTED OVERLAY ── */
+#credits-overlay{position:fixed;inset:0;background:rgba(10,16,24,0.82);backdrop-filter:blur(8px);z-index:8900;display:none;align-items:center;justify-content:center;padding:16px}
+#credits-overlay.show{display:flex}
+.credits-box{background:#fff;border-radius:20px;padding:36px 32px;width:100%;max-width:420px;box-shadow:0 8px 40px rgba(0,0,0,0.22);text-align:center}
+.credits-icon{font-size:52px;margin-bottom:16px}
+.credits-heading{font-size:22px;font-weight:800;color:#0F1923;margin-bottom:8px}
+.credits-desc{font-size:13.5px;color:#4A5A6E;line-height:1.6;margin-bottom:24px}
+.credits-highlight{background:var(--g3,#FEF3DC);border:1.5px solid var(--g4,#F9DFA0);border-radius:12px;padding:14px 18px;margin-bottom:24px}
+.credits-highlight strong{font-size:16px;color:#C47F17}
+.credits-btn{width:100%;padding:13px 16px;border-radius:11px;border:none;background:linear-gradient(135deg,#E09420,#8B5A0A);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:10px;box-shadow:0 2px 8px rgba(196,127,23,0.35);transition:opacity 0.15s}
+.credits-btn:hover{opacity:0.88}
+.credits-login-link{font-size:12.5px;color:#7A8FA6}
+.credits-login-link a{color:#C47F17;font-weight:700;cursor:pointer}
+
+/* ── CREDIT HUD (top right bar) ── */
+#credit-hud{display:none;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--bd,#D0DAE8);border-radius:10px;padding:6px 14px;box-shadow:0 1px 4px rgba(15,25,35,0.07);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--tx2,#4A5A6E)}
+#credit-hud.show{display:flex}
+#credit-hud .chud-dot{width:7px;height:7px;border-radius:50%;background:#0E7A4A;flex-shrink:0}
+#credit-hud .chud-num{font-weight:700;color:#C47F17;font-size:13px}
+#credit-hud .chud-logout{margin-left:6px;color:#7A8FA6;cursor:pointer;font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--bd,#D0DAE8);background:var(--s2,#F5F8FC);transition:background 0.12s}
+#credit-hud .chud-logout:hover{background:var(--s3,#EAF0F7)}
+
+/* ── ADMIN PORTAL ── */
+#admin-overlay{position:fixed;inset:0;background:#0D1117;z-index:9999;display:none;flex-direction:column;font-family:'JetBrains Mono',monospace}
+#admin-overlay.show{display:flex}
+.adm-topbar{background:#161B22;border-bottom:1px solid #30363D;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.adm-brand{font-size:13px;font-weight:700;color:#E09420;letter-spacing:0.5px}
+.adm-brand span{color:#8B949E;font-weight:400;margin-left:8px}
+.adm-close{background:#21262D;border:1px solid #30363D;border-radius:8px;color:#8B949E;padding:6px 14px;font-size:11px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:background 0.12s}
+.adm-close:hover{background:#30363D;color:#E6EDF3}
+.adm-body{flex:1;overflow-y:auto;padding:24px}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.adm-stat{background:#161B22;border:1px solid #30363D;border-radius:12px;padding:18px 20px}
+.adm-stat-val{font-size:26px;font-weight:700;color:#E09420;margin-bottom:4px}
+.adm-stat-lbl{font-size:10px;color:#8B949E;text-transform:uppercase;letter-spacing:0.7px}
+.adm-section-title{font-size:10px;color:#8B949E;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #21262D}
+.adm-table{width:100%;border-collapse:collapse;font-size:12px}
+.adm-table th{background:#161B22;padding:10px 14px;font-size:10px;color:#8B949E;text-transform:uppercase;letter-spacing:0.5px;font-weight:700;border-bottom:1px solid #30363D;text-align:left}
+.adm-table td{padding:10px 14px;border-bottom:1px solid #21262D;color:#E6EDF3;vertical-align:middle}
+.adm-table tr:hover td{background:rgba(255,255,255,0.03)}
+.adm-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.adm-badge.free{background:rgba(14,122,74,0.15);color:#3FB950;border:1px solid rgba(14,122,74,0.3)}
+.adm-badge.signup{background:rgba(224,148,32,0.15);color:#E09420;border:1px solid rgba(224,148,32,0.3)}
+.adm-badge.empty{background:rgba(192,40,42,0.15);color:#F85149;border:1px solid rgba(192,40,42,0.3)}
+.adm-credits-bar{display:flex;align-items:center;gap:8px}
+.adm-credits-bar .bar{height:6px;border-radius:3px;background:#E09420;min-width:4px}
+.adm-empty{text-align:center;padding:40px;color:#8B949E;font-size:13px}
+.adm-login{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:16px}
+.adm-login-box{background:#161B22;border:1px solid #30363D;border-radius:16px;padding:32px;width:100%;max-width:360px}
+.adm-login-title{font-size:14px;font-weight:700;color:#E6EDF3;margin-bottom:20px;text-align:center}
+.adm-login-field{margin-bottom:12px}
+.adm-login-field input{width:100%;background:#0D1117;border:1px solid #30363D;border-radius:8px;padding:10px 12px;color:#E6EDF3;font-size:13px;font-family:'JetBrains Mono',monospace;outline:none;transition:border-color 0.15s}
+.adm-login-field input:focus{border-color:#E09420}
+.adm-login-btn{width:100%;padding:11px;border-radius:8px;border:none;background:#E09420;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'JetBrains Mono',monospace}
+.adm-login-err{font-size:11.5px;color:#F85149;text-align:center;margin-top:8px;min-height:16px}
+</style>
+
+<!-- ── AUTH OVERLAY (Login / Signup) ── -->
+<div id="auth-overlay">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="auth-logo-box"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+      <div>
+        <div class="auth-title">Lot Size Calculator <span>Pro</span></div>
+        <div class="auth-sub">Forex · Metals · Crypto</div>
+      </div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="auth-login-form">
+      <div class="auth-heading">Welcome Back</div>
+      <div class="auth-desc">Login to access your calculator credits.</div>
+      <div class="auth-err" id="login-err"></div>
+      <div class="auth-field"><label>Email</label><input type="email" id="login-email" placeholder="you@email.com"></div>
+      <div class="auth-field"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••"></div>
+      <button class="auth-btn" onclick="doLogin()">Login</button>
+      <div class="auth-switch">Account nahi? <a onclick="showSignup()">Sign Up — 50 Free Credits</a></div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="auth-signup-form" style="display:none">
+      <div class="auth-free-badge">
+        <div class="auth-free-icon">🎁</div>
+        <div class="auth-free-text"><strong>50 Free Credits!</strong><br>Sign up aur 50 credits pao — 10 calculations free!</div>
+      </div>
+      <div class="auth-heading">Create Account</div>
+      <div class="auth-desc">Free sign up. Koi credit card nahi chahiye.</div>
+      <div class="auth-err" id="signup-err"></div>
+      <div class="auth-field"><label>Your Name</label><input type="text" id="signup-name" placeholder="Your name"></div>
+      <div class="auth-field"><label>Email</label><input type="email" id="signup-email" placeholder="you@email.com"></div>
+      <div class="auth-field"><label>Password</label><input type="password" id="signup-pass" placeholder="Min 6 characters"></div>
+      <button class="auth-btn" onclick="doSignup()">Create Account — Get 50 Credits</button>
+      <div class="auth-switch">Pehle se account hai? <a onclick="showLogin()">Login</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CREDITS EXHAUSTED OVERLAY ── -->
+<div id="credits-overlay">
+  <div class="credits-box" style="position:relative">
+    <button onclick="document.getElementById('credits-overlay').classList.remove('show')" style="position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--bd,#D0DAE8);background:var(--s2,#F5F8FC);color:var(--tx3,#7A8FA6);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:background 0.12s,color 0.12s" onmouseover="this.style.background='#eaf0f7';this.style.color='#0F1923'" onmouseout="this.style.background='var(--s2,#F5F8FC)';this.style.color='var(--tx3,#7A8FA6)'">✕</button>
+    <div class="credits-icon">⚡</div>
+    <div class="credits-heading">Credits Exhausted!</div>
+    <div class="credits-desc">You have used all your free credits. Sign up to get 30 more free credits!</div>
+    <div class="credits-highlight">
+      <strong>🎁 30 Free Credits</strong> — Sign up and get 6 more calculations completely free!
+    </div>
+    <button class="credits-btn" onclick="showSignupFromCredits()">Sign Up — 30 Credits Free</button>
+    <div class="credits-login-link">Already have an account? <a onclick="showLoginFromCredits()">Login here</a></div>
+  </div>
+</div>
+
+<!-- ── ADMIN PORTAL ── -->
+<div id="admin-overlay">
+  <!-- Admin Login -->
+  <div id="adm-login-screen" class="adm-login">
+    <div class="adm-topbar" style="width:100%;position:fixed;top:0;left:0">
+      <div class="adm-brand">⚡ Admin Portal <span>Lot Size Calculator Pro</span></div>
+      <button class="adm-close" onclick="closeAdmin()">✕ Close</button>
+    </div>
+    <div class="adm-login-box" style="margin-top:60px">
+      <div class="adm-login-title">🔐 Admin Access</div>
+      <div class="adm-login-field"><input type="password" id="adm-pass-input" placeholder="Admin password..." onkeydown="if(event.key==='Enter')checkAdminPass()"></div>
+      <button class="adm-login-btn" onclick="checkAdminPass()">Enter</button>
+      <div class="adm-login-err" id="adm-login-err"></div>
+    </div>
+  </div>
+  <!-- Admin Dashboard -->
+  <div id="adm-dashboard" style="display:none;flex-direction:column;height:100%">
+    <div class="adm-topbar">
+      <div class="adm-brand">⚡ Admin Portal <span>Lot Size Calculator Pro</span></div>
+      <button class="adm-close" onclick="closeAdmin()">✕ Close</button>
+    </div>
+    <div class="adm-body">
+      <div class="adm-stats" id="adm-stats"></div>
+      <div class="adm-section-title">Registered Users</div>
+      <table class="adm-table">
+        <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Credits</th><th>Calculations</th><th>Status</th><th>Joined</th></tr></thead>
+        <tbody id="adm-users-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#C47F17;--g2:#E09420;--g3:#FEF3DC;--g4:#F9DFA0;--g5:#8B5A0A;
+  --bg:#F0F4F9;--s1:#FFFFFF;--s2:#F5F8FC;--s3:#EAF0F7;--s4:#DCE6F0;
+  --bd:#D0DAE8;--bd2:#B8C8DC;
+  --tx:#0F1923;--tx2:#4A5A6E;--tx3:#7A8FA6;
+  --gr:#0E7A4A;--gr2:rgba(14,122,74,0.10);--gr3:#E6F7F0;
+  --rd:#C0282A;--rd2:rgba(192,40,42,0.10);--rd3:#FEF0F0;
+  --bl:#1A6DB5;--amber:#A06010;
+  --sh:0 1px 3px rgba(15,25,35,0.07),0 4px 16px rgba(15,25,35,0.05);
+  --sh2:0 2px 8px rgba(15,25,35,0.10),0 8px 24px rgba(15,25,35,0.07);
+}
+body{background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:100%;padding:24px 48px 40px}
+@media(max-width:900px){.wrap{padding:20px 24px 36px}}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 0 22px;border-bottom:2px solid var(--g4);margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.hdr-left{display:flex;align-items:center;gap:14px}
+.logo-box{width:44px;height:44px;background:linear-gradient(135deg,var(--g2),var(--g5));border:none;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(196,127,23,0.35)}
+.logo-box svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2}
+.hdr-title{font-size:19px;font-weight:800;letter-spacing:-0.5px;color:var(--tx);line-height:1.1}
+.hdr-title span{color:var(--g2)}
+.hdr-sub{font-size:10.5px;color:var(--tx3);letter-spacing:1.1px;text-transform:uppercase;margin-top:3px;font-family:'JetBrains Mono',monospace}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:10px;padding:4px 10px;border-radius:20px;border:1px solid var(--bd);color:var(--tx3);background:var(--s1);font-family:'JetBrains Mono',monospace;box-shadow:var(--sh)}
+.pill.live{border-color:var(--gr);color:var(--gr);background:var(--gr3);font-weight:600}
+
+/* TICKER */
+.ticker{height:34px;background:var(--s1);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:20px;display:flex;align-items:center;padding:0 14px;box-shadow:var(--sh)}
+.ticker-inner{display:flex;gap:28px;animation:tick 22s linear infinite;white-space:nowrap}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tick-item{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--tx3);display:flex;gap:7px;align-items:center}
+.tick-item .tup{color:var(--gr);font-weight:600}
+.tick-item .tdn{color:var(--rd);font-weight:600}
+
+/* HAMBURGER MENU */
+.hmenu-wrap{position:relative;z-index:200}
+.hmenu-btn{width:40px;height:40px;background:var(--s1);border:1.5px solid var(--bd);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:var(--sh);transition:border-color 0.15s,background 0.15s;padding:0;flex-shrink:0}
+.hmenu-btn:hover{border-color:var(--g2);background:var(--g3)}
+.hmenu-btn.open{border-color:var(--g2);background:var(--g3)}
+.hbar{display:block;width:18px;height:2px;background:var(--tx2);border-radius:2px;transition:transform 0.22s ease,opacity 0.18s ease}
+.hmenu-btn.open .hbar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hmenu-btn.open .hbar:nth-child(2){opacity:0;transform:scaleX(0)}
+.hmenu-btn.open .hbar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hmenu-dropdown{display:none;position:absolute;top:calc(100% + 10px);left:0;width:270px;background:var(--s1);border:1.5px solid var(--bd);border-radius:14px;box-shadow:var(--sh2);overflow:hidden;z-index:300}
+.hmenu-dropdown.open{display:block;animation:menuIn 0.18s ease}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.hmenu-dropdown-title{font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--tx3);font-family:'JetBrains Mono',monospace;font-weight:700;padding:12px 16px 8px;border-bottom:1px solid var(--s3)}
+.hmenu-item{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;transition:background 0.12s}
+.hmenu-item:hover{background:var(--s2)}
+.hmenu-item.active-page{background:var(--g3)}
+.hmenu-item-icon{width:32px;height:32px;background:var(--s2);border:1px solid var(--bd);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hmenu-item.active-page .hmenu-item-icon{background:#fff;border-color:var(--g4)}
+.hmenu-item-icon svg{width:14px;height:14px;stroke:var(--tx2);fill:none;stroke-width:2}
+.hmenu-item.active-page .hmenu-item-icon svg{stroke:var(--g2)}
+.hmenu-item-text{display:flex;flex-direction:column;gap:1px;flex:1}
+.hmenu-item-name{font-size:13px;font-weight:700;color:var(--tx)}
+.hmenu-item.active-page .hmenu-item-name{color:var(--g5)}
+.hmenu-item-desc{font-size:10.5px;color:var(--tx3)}
+.hmenu-divider{height:1px;background:var(--s3);margin:2px 0}
+.hmenu-bar{display:none}
+
+/* NAV TABS (keep for compat, hide old) */
+.nav-tabs{display:none}
+.nav-tabs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.nav-tab{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:10px;border:1.5px solid var(--bd);background:var(--s1);color:var(--tx3);font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.15s;font-family:'Plus Jakarta Sans',sans-serif;box-shadow:var(--sh)}
+.nav-tab:hover{border-color:var(--bd2);background:var(--s2);color:var(--tx2)}
+.nav-tab.active{background:var(--g3);border-color:var(--g2);color:var(--g5)}
+.nav-tab svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.nav-tab-badge{font-size:9px;padding:2px 7px;border-radius:20px;background:var(--gr3);border:1px solid rgba(14,122,74,0.2);color:var(--gr);font-family:'JetBrains Mono',monospace;font-weight:700;margin-left:2px}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* LAYOUT — 1 col (col-right hidden) */
+.main{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px;align-items:start}
+.col-left{display:flex;flex-direction:column;gap:16px}
+.col-right{display:flex;flex-direction:column;gap:14px}
+@media(max-width:640px){
+  .main{grid-template-columns:1fr}
+  .col-left{order:1}
+  .col-right{order:2}
+}
+@media(max-width:640px){.bottom-halves{grid-template-columns:1fr!important}}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.card-hdr{display:flex;align-items:center;gap:9px;padding:13px 17px 12px;border-bottom:1px solid var(--s3);background:var(--s2)}
+.card-hdr-icon{width:26px;height:26px;background:var(--g3);border:1px solid var(--g4);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.card-hdr-icon svg{width:13px;height:13px;stroke:var(--g2);fill:none;stroke-width:2.2}
+.card-hdr-label{font-size:10.5px;letter-spacing:0.9px;text-transform:uppercase;color:var(--tx2);font-weight:700}
+.card-body{padding:16px 17px}
+
+/* FIELDS */
+.field{margin-bottom:13px}
+.field:last-child{margin-bottom:0}
+.field-label{font-size:11.5px;color:var(--tx2);margin-bottom:6px;letter-spacing:0.2px;display:flex;align-items:center;gap:6px;font-weight:700}
+.chip{font-size:10px;padding:2px 8px;background:var(--g3);border:1px solid var(--g4);border-radius:5px;color:var(--g5);font-family:'JetBrains Mono',monospace;font-weight:600}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-prefix,.input-suffix{position:absolute;font-size:13px;color:var(--tx3);font-family:'JetBrains Mono',monospace;pointer-events:none;font-weight:500;z-index:1}
+.input-prefix{left:12px}
+.input-suffix{right:12px}
+.field input,.field select{width:100%;background:var(--s2);border:1.5px solid var(--bd);border-radius:10px;padding:10px 13px;color:var(--tx);font-size:13.5px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;outline:none;transition:border-color 0.15s,background 0.15s,box-shadow 0.15s;-webkit-appearance:none}
+.field input:focus,.field select:focus{border-color:var(--g2);background:#FFF;box-shadow:0 0 0 3px rgba(224,148,32,0.15)}
+.field select{cursor:pointer}
+.has-prefix input{padding-left:28px}
+.has-suffix input{padding-right:30px}
+
+/* DIRECTION */
+.dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dir-btn{width:100%;padding:11px 8px;border-radius:10px;border:1.5px solid var(--bd);background:var(--s2);color:var(--tx3);font-size:12.5px;font-weight:700;cursor:pointer;transition:all 0.15s;letter-spacing:1px;font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px}
+.dir-btn:hover{border-color:var(--bd2);background:var(--s3)}
+.dir-btn.buy.on{background:var(--gr3);border-color:var(--gr);color:var(--gr);box-shadow:0 0 0 2px rgba(14,122,74,0.12)}
+.dir-btn.sell.on{background:var(--rd3);border-color:var(--rd);color:var(--rd);box-shadow:0 0 0 2px rgba(192,40,42,0.12)}
+
+/* CALCULATE BUTTON */
+.calc-btn{width:100%;margin-top:14px;padding:13px 16px;border-radius:11px;border:none;background:linear-gradient(135deg,#E09420,#8B5A0A);color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.3px;transition:opacity 0.15s,transform 0.1s,box-shadow 0.15s;box-shadow:0 3px 10px rgba(196,127,23,0.40);display:flex;align-items:center;justify-content:center;gap:9px}
+.calc-btn:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 5px 16px rgba(196,127,23,0.50)}
+.calc-btn:active{transform:translateY(0);box-shadow:0 2px 6px rgba(196,127,23,0.30)}
+.calc-btn-credit{font-size:10.5px;font-family:'JetBrains Mono',monospace;font-weight:600;background:rgba(0,0,0,0.18);padding:2px 8px;border-radius:20px;letter-spacing:0.3px}
+
+/* RR SELECTOR */
+.rr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rr-btn{padding:8px 4px;border-radius:8px;border:1.5px solid var(--bd);background:var(--s2);color:var(--tx3);font-size:11px;font-weight:600;cursor:pointer;transition:all 0.15s;font-family:'JetBrains Mono',monospace;text-align:center}
+.rr-btn:hover{border-color:var(--g2);color:var(--g2);background:var(--g3)}
+.rr-btn.on{background:var(--g3);border-color:var(--g2);color:var(--g5);font-weight:700}
+
+/* ASSET INFO */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.info-cell{background:var(--s2);border-radius:10px;padding:11px 13px;border:1px solid var(--bd)}
+.info-val{font-size:14.5px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--tx);margin-bottom:3px}
+.info-val.gold{color:var(--g2)}
+.info-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:0.7px;font-weight:600}
+
+/* RESULT */
+.result-panel{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:var(--sh)}
+.result-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:16px}
+.lot-section{flex:1;min-width:140px}
+.lot-label{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--tx3);margin-bottom:5px;font-family:'JetBrains Mono',monospace;font-weight:600}
+.lot-num{font-size:56px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--g2);line-height:1;letter-spacing:-2px}
+.lot-unit{font-size:17px;font-weight:500;color:var(--tx3);margin-left:5px}
+.status-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:9px;font-size:11px;font-weight:600;margin-top:10px;font-family:'JetBrains Mono',monospace}
+.status-tag.ok{background:var(--gr3);border:1px solid rgba(14,122,74,0.25);color:var(--gr)}
+.status-tag.warn{background:var(--rd3);border:1px solid rgba(192,40,42,0.25);color:var(--rd)}
+.status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ok .status-dot{background:var(--gr)}
+.warn .status-dot{background:var(--rd)}
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;flex:2;min-width:220px}
+.met{background:var(--s2);border-radius:12px;padding:13px 15px;border:1px solid var(--bd)}
+.met-val{font-size:17px;font-weight:700;font-family:'JetBrains Mono',monospace;margin-bottom:3px}
+.met-val.g{color:var(--gr)}
+.met-val.r{color:var(--rd)}
+.met-val.a{color:var(--g2)}
+.met-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
+
+/* SL TP */
+.sltp-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.sltp-box{border-radius:14px;padding:18px}
+.sltp-box.sl{background:var(--rd3);border:1.5px solid rgba(192,40,42,0.18)}
+.sltp-box.tp{background:var(--gr3);border:1.5px solid rgba(14,122,74,0.18)}
+.sltp-tag{font-size:10.5px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.sltp-box.sl .sltp-tag{color:var(--rd)}
+.sltp-box.tp .sltp-tag{color:var(--gr)}
+.sltp-price{font-size:27px;font-weight:800;font-family:'JetBrains Mono',monospace;letter-spacing:-0.5px;margin-bottom:4px}
+.sltp-box.sl .sltp-price{color:var(--rd)}
+.sltp-box.tp .sltp-price{color:var(--gr)}
+.sltp-sub{font-size:11.5px;color:var(--tx3);font-weight:500}
+.sltp-pnl{font-size:13px;font-weight:700;font-family:'JetBrains Mono',monospace;margin-top:7px}
+.sltp-box.sl .sltp-pnl{color:var(--rd)}
+.sltp-box.tp .sltp-pnl{color:var(--gr)}
+
+/* EXTRA TP levels */
+.tp-levels{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh)}
+.tp-lv-title{font-size:10.5px;letter-spacing:0.9px;text-transform:uppercase;color:var(--tx3);margin-bottom:13px;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.tp-lv-title span{color:var(--g2);font-weight:700}
+.tp-table{width:100%;border-collapse:collapse}
+.tp-table th{font-size:10.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:0.5px;padding:0 0 9px;text-align:left;font-weight:700;border-bottom:1.5px solid var(--bd)}
+.tp-table td{padding:8px 0;font-size:12.5px;font-family:'JetBrains Mono',monospace;border-bottom:1px solid var(--s3);color:var(--tx)}
+.tp-table tr:last-child td{border-bottom:none}
+.tp-table td:first-child{color:var(--tx3);font-weight:500}
+.tp-table .highlight td{background:var(--g3)}
+.tp-table .highlight td:first-child{border-radius:7px 0 0 7px;padding-left:9px}
+.tp-table .highlight td:last-child{border-radius:0 7px 7px 0;padding-right:9px;color:var(--gr);font-weight:700}
+.tp-rr{font-weight:700;color:var(--g5)}
+.tp-price-cell{color:var(--gr);font-weight:500}
+.tp-profit-cell{color:var(--gr);font-weight:600}
+
+/* CHART */
+.chart-wrap{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:18px 20px 16px;margin-bottom:16px;box-shadow:var(--sh)}
+.chart-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.chart-title{font-size:10.5px;letter-spacing:0.9px;text-transform:uppercase;color:var(--tx3);font-weight:600}
+.rr-pill{font-size:12px;font-weight:700;padding:5px 15px;border-radius:20px;background:var(--g3);border:1px solid var(--g4);color:var(--g5);font-family:'JetBrains Mono',monospace}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:24px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;position:relative}
+.bar-v{font-size:9.5px;font-family:'JetBrains Mono',monospace;color:var(--tx2);font-weight:600;white-space:nowrap;position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:max-content}
+.bar-b{width:100%;border-radius:6px 6px 0 0;transition:height 0.35s cubic-bezier(.4,0,.2,1)}
+.bar-l{font-size:9px;color:var(--tx3);margin-top:4px;text-align:center;font-weight:600;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* FOOTER */
+.ftr{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--bd);flex-wrap:wrap;gap:8px}
+.ftr-text{font-size:10.5px;color:var(--tx3);font-family:'JetBrains Mono',monospace}
+.ftr-badge{font-size:10.5px;color:var(--tx3);font-family:'JetBrains Mono',monospace;padding:5px 11px;border:1px solid var(--bd);border-radius:8px;background:var(--s2)}
+
+/* ── EXPECTANCY PAGE ── */
+.exp-grid{display:grid;grid-template-columns:320px 1fr;gap:16px;margin-bottom:16px;align-items:start}
+@media(max-width:700px){.exp-grid{grid-template-columns:1fr}}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:500px){.result-grid{grid-template-columns:1fr 1fr}}
+.res-box{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
+.res-val{font-size:20px;font-weight:800;font-family:'JetBrains Mono',monospace;margin-bottom:3px}
+.res-val.pos{color:var(--gr)}
+.res-val.neg{color:var(--rd)}
+.res-val.gold{color:var(--g2)}
+.res-val.blue{color:var(--bl)}
+.res-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:0.6px;font-weight:700}
+.sim-row-hdr{display:grid;grid-template-columns:50px 60px 1fr 1fr 1fr 80px;gap:4px;padding:6px 12px;background:var(--s2);border-radius:8px;margin-bottom:6px}
+.sim-row{display:grid;grid-template-columns:50px 60px 1fr 1fr 1fr 80px;gap:4px;padding:7px 12px;border-radius:7px;border-bottom:1px solid var(--s3)}
+.sim-row:last-child{border-bottom:none}
+.sim-row:hover{background:var(--s2)}
+.sim-cell{font-size:11.5px;font-family:'JetBrains Mono',monospace;color:var(--tx);display:flex;align-items:center}
+.sim-cell.hdr{font-size:10px;color:var(--tx3);font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+.sim-cell.win{color:var(--gr);font-weight:600}
+.sim-cell.loss{color:var(--rd);font-weight:600}
+.sim-cell.pos{color:var(--gr)}
+.sim-cell.neg{color:var(--rd)}
+.equity-chart{width:100%;height:200px;position:relative;margin-top:8px}
+.equity-canvas{width:100%;height:100%;border-radius:8px}
+
+/* ── LOSING STREAKS PAGE ── */
+.ls-grid{display:grid;grid-template-columns:320px 1fr;gap:16px;margin-bottom:16px;align-items:start}
+@media(max-width:700px){.ls-grid{grid-template-columns:1fr}}
+.ls-table-wrap{background:var(--s1);border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.ls-table{width:100%;border-collapse:collapse}
+.ls-table th{padding:11px 16px;font-size:10.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:0.5px;font-weight:700;background:var(--s2);border-bottom:1.5px solid var(--bd);text-align:left}
+.ls-table td{padding:10px 16px;font-size:13px;font-family:'JetBrains Mono',monospace;border-bottom:1px solid var(--s3);color:var(--tx)}
+.ls-table tr:last-child td{border-bottom:none}
+.ls-table tr.highlight-row td{background:var(--g3)}
+.ls-table tr.highlight-row td:first-child{color:var(--g5);font-weight:700}
+.ls-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.ls-badge.low{background:var(--gr3);color:var(--gr);border:1px solid rgba(14,122,74,0.2)}
+.ls-badge.med{background:var(--g3);color:var(--g5);border:1px solid var(--g4)}
+.ls-badge.hi{background:var(--rd3);color:var(--rd);border:1px solid rgba(192,40,42,0.2)}
+.ls-highlight-box{background:var(--g3);border:1.5px solid var(--g4);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.ls-hl-val{font-size:52px;font-weight:800;font-family:'JetBrains Mono',monospace;color:var(--g2);line-height:1;letter-spacing:-2px}
+.ls-hl-lbl{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:0.7px;margin-top:6px;font-weight:700}
+.ls-hl-sub{font-size:12px;color:var(--tx2);margin-top:8px;line-height:1.5}
+.range-wrap{margin-top:8px}
+.range-wrap input[type=range]{width:100%;accent-color:var(--g2);height:4px}
+.range-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-top:4px}
+
+/* CUSTOM NUMBER INPUTS */
+.custom-input-row{display:flex;align-items:center;gap:8px;margin-top:4px}
+.custom-num-input{width:90px;background:var(--s2);border:1.5px solid var(--bd);border-radius:10px;padding:9px 12px;color:var(--tx);font-size:15px;font-family:'JetBrains Mono',monospace;font-weight:600;outline:none;transition:border-color 0.15s,box-shadow 0.15s;-webkit-appearance:none;text-align:center}
+.custom-num-input:focus{border-color:var(--g2);background:#FFF;box-shadow:0 0 0 3px rgba(224,148,32,0.15)}
+.custom-unit{font-size:12px;color:var(--tx3);font-family:'JetBrains Mono',monospace;font-weight:600}
+.custom-hint{font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;margin-left:auto}
+
+/* PDF BUTTON */
+.pdf-btn{width:100%;margin-top:16px;padding:11px 16px;border-radius:10px;border:1.5px solid var(--g2);background:linear-gradient(135deg,var(--g2),var(--g5));color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0.3px;transition:opacity 0.15s,transform 0.1s;box-shadow:0 2px 8px rgba(196,127,23,0.30)}
+.pdf-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.pdf-btn:active{transform:translateY(0)}
+
+
+@media(max-width:480px){
+  .lot-num{font-size:44px}
+  .metrics-row{grid-template-columns:1fr 1fr}
+  .sltp-row{grid-template-columns:1fr}
+  .rr-grid{grid-template-columns:repeat(5,1fr)}
+  .hdr-title{font-size:16px}
+  .result-top{flex-direction:column}
+  .wrap{padding:16px 13px 32px}
+  .result-panel{padding:16px}
+  .tp-table th,.tp-table td{font-size:11px}
+  .pill-row .pill:last-child{display:none}
+  .bars{gap:4px;height:100px;padding-top:22px}
+  .bar-v{font-size:8.5px}
+  .bar-l{font-size:8px}
+  .nav-tabs{gap:4px}
+  .nav-tab{padding:8px 12px;font-size:11.5px}
+  .sim-row-hdr,.sim-row{grid-template-columns:36px 50px 1fr 1fr 80px}
+  .sim-cell:nth-child(3){display:none}
+  .sim-cell.hdr:nth-child(3){display:none}
+}
+@media(max-width:360px){
+  .metrics-row{grid-template-columns:1fr}
+  .lot-num{font-size:38px}
+  .tp-table{font-size:10px}
+  .tp-table th,.tp-table td{padding:6px 0}
+}
+</style>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <!-- HAMBURGER MENU -->
+      <div class="hmenu-wrap" id="hmenu-wrap">
+        <button class="hmenu-btn" id="hmenu-btn" onclick="toggleMenu()" aria-label="Open menu">
+          <span class="hbar"></span>
+          <span class="hbar"></span>
+          <span class="hbar"></span>
+        </button>
+        <!-- Dropdown -->
+        <div class="hmenu-dropdown" id="hmenu-dropdown">
+          <div class="hmenu-dropdown-title">Navigation</div>
+          <div class="hmenu-item active-page" id="nav-lot" onclick="showPage('lot')">
+            <div class="hmenu-item-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="hmenu-item-text">
+              <span class="hmenu-item-name">Lot Calculator</span>
+              <span class="hmenu-item-desc">Risk &amp; position sizing</span>
+            </div>
+            <span class="nav-tab-badge">Live</span>
+          </div>
+          <div class="hmenu-divider"></div>
+          <div class="hmenu-item" id="nav-exp" onclick="showPage('exp')">
+            <div class="hmenu-item-icon"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+            <div class="hmenu-item-text">
+              <span class="hmenu-item-name">Expectancy</span>
+              <span class="hmenu-item-desc">Simulate trade outcomes</span>
+            </div>
+          </div>
+          <div class="hmenu-item" id="nav-ls" onclick="showPage('ls')">
+            <div class="hmenu-item-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div class="hmenu-item-text">
+              <span class="hmenu-item-name">Losing Streaks</span>
+              <span class="hmenu-item-desc">Streak &amp; drawdown analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo-box">
+        <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      </div>
+      <div>
+        <div class="hdr-title">Lot Size Calculator <span>Pro</span></div>
+        <div class="hdr-sub">Forex · Metals · Crypto · Indices</div>
+      </div>
+    </div>
+    <div class="pill-row">
+      <span class="pill live">● Live Calc</span>
+      <span class="pill">68+ Pairs</span>
+      <span class="pill">Smart Risk</span>
+    </div>
+    <div id="credit-hud">
+      <span class="chud-dot"></span>
+      <span style="font-size:11px;font-family:'JetBrains Mono',monospace">Credits:</span>
+      <span class="chud-num" id="chud-credits-num">0</span>
+      <span class="chud-logout" onclick="doLogout()">Logout</span>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner" id="ticker-inner"></div>
+  </div>
+
+  <!-- ═══════ PAGE: LOT CALCULATOR ═══════ -->
+  <div id="page-lot" class="page active">
+
+  <div class="main">
+    <div class="col-left">
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-hdr-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+          <span class="card-hdr-label">Asset & Settings</span>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <div class="field-label">Asset / Pair <span class="chip" id="type-chip">Metal</span></div>
+            <select id="asset">
+              <optgroup label="── Forex ──">
+                <option value="EURUSD">EURUSD</option><option value="GBPUSD">GBPUSD</option>
+                <option value="USDJPY">USDJPY</option><option value="USDCHF">USDCHF</option>
+                <option value="AUDUSD">AUDUSD</option><option value="NZDUSD">NZDUSD</option>
+                <option value="USDCAD">USDCAD</option><option value="EURGBP">EURGBP</option>
+                <option value="EURJPY">EURJPY</option><option value="GBPJPY">GBPJPY</option>
+                <option value="AUDJPY">AUDJPY</option><option value="CHFJPY">CHFJPY</option>
+                <option value="CADJPY">CADJPY</option><option value="NZDJPY">NZDJPY</option>
+                <option value="EURCHF">EURCHF</option><option value="GBPCHF">GBPCHF</option>
+                <option value="AUDCAD">AUDCAD</option><option value="AUDNZD">AUDNZD</option>
+                <option value="AUDCHF">AUDCHF</option><option value="NZDCAD">NZDCAD</option>
+                <option value="NZDCHF">NZDCHF</option><option value="CADCHF">CADCHF</option>
+                <option value="GBPAUD">GBPAUD</option><option value="GBPCAD">GBPCAD</option>
+                <option value="GBPNZD">GBPNZD</option><option value="EURCAD">EURCAD</option>
+                <option value="EURAUD">EURAUD</option><option value="EURNZD">EURNZD</option>
+                <option value="USDZAR">USDZAR</option><option value="USDMXN">USDMXN</option>
+                <option value="USDTRY">USDTRY</option><option value="USDSGD">USDSGD</option>
+                <option value="USDHKD">USDHKD</option><option value="USDNOK">USDNOK</option>
+                <option value="USDSEK">USDSEK</option><option value="USDDKK">USDDKK</option>
+                <option value="USDPLN">USDPLN</option><option value="USDCZK">USDCZK</option>
+                <option value="USDHUF">USDHUF</option>
+              </optgroup>
+              <optgroup label="── Metals ──">
+                <option value="XAUUSD" selected>XAUUSD — Gold</option>
+                <option value="XAGUSD">XAGUSD — Silver</option>
+                <option value="XPTUSD">XPTUSD — Platinum</option>
+                <option value="XPDUSD">XPDUSD — Palladium</option>
+              </optgroup>
+              <optgroup label="── Indices ──">
+                <option value="US30">US30 — Dow Jones</option><option value="US100">US100 — Nasdaq</option>
+                <option value="US500">US500 — S&P 500</option><option value="UK100">UK100 — FTSE</option>
+                <option value="GER40">GER40 — DAX</option><option value="JPN225">JPN225 — Nikkei</option>
+                <option value="AUS200">AUS200</option><option value="FRA40">FRA40 — CAC</option>
+              </optgroup>
+              <optgroup label="── Crypto ──">
+                <option value="BTCUSD">BTCUSD</option><option value="ETHUSD">ETHUSD</option>
+                <option value="BNBUSD">BNBUSD</option><option value="XRPUSD">XRPUSD</option>
+                <option value="SOLUSD">SOLUSD</option><option value="ADAUSD">ADAUSD</option>
+                <option value="DOTUSD">DOTUSD</option><option value="LTCUSD">LTCUSD</option>
+                <option value="LINKUSD">LINKUSD</option><option value="AVAXUSD">AVAXUSD</option>
+                <option value="MATICUSD">MATICUSD</option><option value="DOGEUSD">DOGEUSD</option>
+                <option value="UNIUSD">UNIUSD</option><option value="ATOMUSD">ATOMUSD</option>
+                <option value="NEARUSD">NEARUSD</option>
+              </optgroup>
+              <optgroup label="── Commodities ──">
+                <option value="USOIL">USOIL — WTI Crude</option>
+                <option value="UKOIL">UKOIL — Brent</option>
+                <option value="NATGAS">NATGAS</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label">Account Balance</div>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" id="balance" value="150" min="1">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Risk Per Trade</div>
+            <div class="input-wrap has-suffix">
+              <input type="number" id="risk" value="2" min="0.01" max="100" step="0.01">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Stop Loss (Pips)</div>
+            <input type="number" id="sl_pips" value="20" min="1">
+          </div>
+          <div class="field">
+            <div class="field-label">Entry Price</div>
+            <input type="number" id="entry" value="5000" step="any">
+          </div>
+          <div class="field" style="margin-top:4px">
+            <div class="field-label">Trade Direction</div>
+            <div class="dir-grid">
+              <button class="dir-btn buy on" id="btn-buy" onclick="setDir('BUY')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>BUY
+              </button>
+              <button class="dir-btn sell" id="btn-sell" onclick="setDir('SELL')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>SELL
+              </button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Risk : Reward Ratio</div>
+            <div class="rr-grid" id="rr-grid"></div>
+          </div>
+          <button class="calc-btn" id="calc-btn" onclick="doCalculate()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            Calculate
+            <span class="calc-btn-credit">−5 credits</span>
+          </button>
+        </div>
+      </div>
+    </div><!-- end col-left -->
+
+    <div class="col-right" style="display:none"></div><!-- end col-right -->
+  </div><!-- end .main -->
+
+  <div class="result-panel">
+    <div class="result-top">
+      <div class="lot-section">
+        <div class="lot-label">Calculated Lot Size</div>
+        <div><span class="lot-num" id="lot-out">0.020</span><span class="lot-unit">lots</span></div>
+        <div id="status-tag" class="status-tag ok" style="margin-top:10px">
+          <div class="status-dot"></div>
+          <span id="status-text">OK — Lot 0.020 | Risk $4.00 (2.67%)</span>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <div class="met"><div class="met-val a" id="intended-risk">$3.00</div><div class="met-lbl">Intended Risk</div></div>
+        <div class="met"><div class="met-val r" id="actual-risk">$4.00</div><div class="met-lbl">Actual Risk</div></div>
+        <div class="met"><div class="met-val g" id="max-profit">$8.00</div><div class="met-lbl">Max Profit</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sltp-row">
+    <div class="sltp-box sl">
+      <div class="sltp-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>Stop Loss</div>
+      <div class="sltp-price" id="sl-price">4998.0</div>
+      <div class="sltp-sub" id="sl-sub">20 pips from entry</div>
+      <div class="sltp-pnl" id="sl-pnl">Max Loss: $4.00</div>
+    </div>
+    <div class="sltp-box tp">
+      <div class="sltp-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>Take Profit <span id="rr-tag" style="margin-left:4px;opacity:0.8">(1:2)</span></div>
+      <div class="sltp-price" id="tp-price">5004.0</div>
+      <div class="sltp-sub" id="tp-sub">40 pips from entry</div>
+      <div class="sltp-pnl" id="tp-pnl">Max Profit: $8.00</div>
+    </div>
+  </div>
+
+  <div class="tp-levels">
+    <div class="tp-lv-title">All Take Profit Levels <span id="selected-rr-label">Selected: 1:2</span></div>
+    <table class="tp-table">
+      <thead><tr><th>RR Ratio</th><th>TP Price</th><th>Pips</th><th>Profit ($)</th><th>Return %</th></tr></thead>
+      <tbody id="tp-table-body"></tbody>
+    </table>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px" class="bottom-halves">
+    <div class="chart-wrap" style="margin-bottom:0">
+      <div class="chart-top">
+        <span class="chart-title">Risk / Reward Breakdown</span>
+        <span class="rr-pill" id="rr-pill">RR  1 : 2</span>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <span style="font-size:11px;color:var(--tx3);font-family:'JetBrains Mono',monospace" id="summary-txt">Balance $150 | Risk $4.00 (2.67%) | Profit $8.00</span>
+        <span style="font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace">Min: 0.01 lot | Step: 0.01</span>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="card-hdr">
+        <div class="card-hdr-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <span class="card-hdr-label">Asset Info</span>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-cell"><div class="info-val" id="pip-val-d">$10.00</div><div class="info-lbl">Pip Val / Lot</div></div>
+          <div class="info-cell"><div class="info-val gold" id="min-risk-d">1.33%</div><div class="info-lbl">Min Risk %</div></div>
+          <div class="info-cell"><div class="info-val" id="pip-size-d">0.1</div><div class="info-lbl">Pip Size</div></div>
+          <div class="info-cell"><div class="info-val" id="contract-d">100</div><div class="info-lbl">Contract Size</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span class="ftr-text">⚡ Lot Size Calculator Pro — Forex & Crypto Risk Manager</span>
+    <span class="ftr-badge" id="ftr-asset">XAUUSD · Metal · 68+ pairs</span>
+  </div>
+
+  </div><!-- end page-lot -->
+
+  <!-- ═══════ PAGE: EXPECTANCY ═══════ -->
+  <div id="page-exp" class="page">
+    <div class="exp-grid">
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-hdr-icon"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+          <span class="card-hdr-label">Simulation Settings</span>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <div class="field-label">Account Balance</div>
+            <div class="input-wrap has-prefix"><span class="input-prefix">$</span>
+              <input type="number" id="exp-bal" value="70" min="1">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Win Rate <span id="exp-wr-lbl" class="chip">50%</span></div>
+            <div class="custom-input-row">
+              <input type="number" id="exp-wr" value="50" min="10" max="90" step="1" oninput="document.getElementById('exp-wr-lbl').textContent=Math.min(90,Math.max(10,this.value))+'%'" class="custom-num-input">
+              <span class="custom-unit">%</span>
+              <span class="custom-hint">10 – 90</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Reward : Risk <span id="exp-rr-lbl" class="chip">2:1</span></div>
+            <div class="custom-input-row">
+              <input type="number" id="exp-rr" value="2" min="1" max="10" step="0.5" oninput="document.getElementById('exp-rr-lbl').textContent=this.value+':1'" class="custom-num-input">
+              <span class="custom-unit">: 1</span>
+              <span class="custom-hint">1 – 10</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Risk % Per Trade <span id="exp-risk-lbl" class="chip">5%</span></div>
+            <div class="custom-input-row">
+              <input type="number" id="exp-risk" value="5" min="0.5" max="20" step="0.5" oninput="document.getElementById('exp-risk-lbl').textContent=this.value+'%'" class="custom-num-input">
+              <span class="custom-unit">%</span>
+              <span class="custom-hint">0.5 – 20</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">Trade Count <span id="exp-tc-lbl" class="chip">50</span></div>
+            <div class="custom-input-row">
+              <input type="number" id="exp-tc" value="50" min="10" max="1000" step="10" oninput="document.getElementById('exp-tc-lbl').textContent=this.value" class="custom-num-input">
+              <span class="custom-unit">trades</span>
+              <span class="custom-hint">10 – 1000</span>
+            </div>
+          </div>
+
+          <button class="calc-btn" onclick="doCalculateExp()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            Calculate
+            <span class="calc-btn-credit">−5 credits</span>
+          </button>
+
+          <button class="pdf-btn" onclick="downloadExpPDF()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF Report
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="result-grid">
+          <div class="res-box"><div class="res-val gold" id="exp-r-bal">$70</div><div class="res-lbl">Final Balance</div></div>
+          <div class="res-box"><div class="res-val pos" id="exp-r-profit">$0</div><div class="res-lbl">Profit</div></div>
+          <div class="res-box"><div class="res-val blue" id="exp-r-ret">0%</div><div class="res-lbl">Return</div></div>
+          <div class="res-box"><div class="res-val neg" id="exp-r-dd">0%</div><div class="res-lbl">Max Drawdown</div></div>
+          <div class="res-box"><div class="res-val gold" id="exp-r-exp">0.00</div><div class="res-lbl">Expectancy</div></div>
+          <div class="res-box"><div class="res-val blue" id="exp-r-minwr">33%</div><div class="res-lbl">Min Win Rate</div></div>
+        </div>
+
+        <div class="chart-wrap" style="margin-bottom:0">
+          <div class="chart-top">
+            <span class="chart-title">Equity Curve</span>
+            <span class="rr-pill" id="exp-rr-pill">RR 2:1</span>
+          </div>
+          <div class="equity-chart"><canvas id="equity-canvas" class="equity-canvas"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp-levels">
+      <div class="tp-lv-title">Trade Log <span id="exp-trade-count">50 Trades</span></div>
+      <div id="exp-sim-header" class="sim-row-hdr">
+        <span class="sim-cell hdr">#</span>
+        <span class="sim-cell hdr">Result</span>
+        <span class="sim-cell hdr">Pre-Bal</span>
+        <span class="sim-cell hdr">P&L</span>
+        <span class="sim-cell hdr">After-Bal</span>
+        <span class="sim-cell hdr">Drawdown</span>
+      </div>
+      <div id="exp-sim-body" style="max-height:320px;overflow-y:auto"></div>
+    </div>
+
+    <div class="ftr">
+      <span class="ftr-text">⚡ Lot Size Calculator Pro — Expectancy Simulator</span>
+      <span class="ftr-badge">3 Tools · 68+ Pairs</span>
+    </div>
+  </div><!-- end page-exp -->
+
+  <!-- ═══════ PAGE: LOSING STREAKS ═══════ -->
+  <div id="page-ls" class="page">
+    <div class="ls-grid">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-hdr-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <span class="card-hdr-label">Your Win Rate</span>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <div class="field-label">Win Rate <span id="ls-wr-lbl" class="chip">50%</span></div>
+              <div class="range-wrap">
+                <input type="range" id="ls-wr" min="30" max="99" value="50" step="1" oninput="document.getElementById('ls-wr-lbl').textContent=this.value+'%'">
+                <div class="range-labels"><span>30%</span><span>65%</span><span>99%</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label">Sample Size <span id="ls-ss-lbl" class="chip">5000</span></div>
+              <div class="range-wrap">
+                <input type="range" id="ls-ss" min="50" max="10000" value="5000" step="50" oninput="document.getElementById('ls-ss-lbl').textContent=Number(this.value).toLocaleString()">
+                <div class="range-labels"><span>50</span><span>5,000</span><span>10,000</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="calc-btn" style="margin:0 17px 16px" onclick="doCalculateLS()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            Calculate
+            <span class="calc-btn-credit">−5 credits</span>
+          </button>
+        </div>
+
+        <div class="ls-highlight-box">
+          <div class="lot-label">Expected Losing Streak</div>
+          <div class="ls-hl-val" id="ls-streak">8</div>
+          <div class="ls-hl-lbl">consecutive losses</div>
+          <div class="ls-hl-sub" id="ls-streak-sub">At 50% win rate with 5,000 trades, expect up to <strong>8</strong> consecutive losses. Prepare your risk management accordingly.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr">
+            <div class="card-hdr-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <span class="card-hdr-label">Risk Warning</span>
+          </div>
+          <div class="card-body">
+            <div style="font-size:12.5px;color:var(--tx2);line-height:1.7">
+              If you risk <strong>10%</strong> per trade and hit a streak of <strong id="ls-warn-streak">8</strong> losses, your account drops by <strong id="ls-warn-drop" style="color:var(--rd)">57%</strong>. At <strong>2%</strong> risk per trade, the same streak causes only a <strong id="ls-warn-drop2" style="color:var(--g2)">15%</strong> drawdown.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ls-table-wrap">
+        <table class="ls-table">
+          <thead>
+            <tr>
+              <th>Win Rate</th>
+              <th>Expected Streak</th>
+              <th>Risk Level</th>
+              <th>DD @ 2% Risk</th>
+              <th>DD @ 5% Risk</th>
+            </tr>
+          </thead>
+          <tbody id="ls-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ftr">
+      <span class="ftr-text">⚡ Lot Size Calculator Pro — Losing Streak Analysis</span>
+      <span class="ftr-badge">3 Tools · 68+ Pairs</span>
+    </div>
+  </div><!-- end page-ls -->
+
+</div><!-- end .wrap -->
+
+<script>
+const ASSETS={
+  EURUSD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},GBPUSD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  USDJPY:{t:'Forex',pv:9.09,cs:100000,ps:0.01,dc:3},USDCHF:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  AUDUSD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},NZDUSD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  USDCAD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},EURGBP:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  EURJPY:{t:'Forex',pv:9.09,cs:100000,ps:0.01,dc:3},GBPJPY:{t:'Forex',pv:9.09,cs:100000,ps:0.01,dc:3},
+  AUDJPY:{t:'Forex',pv:9.09,cs:100000,ps:0.01,dc:3},CHFJPY:{t:'Forex',pv:9.09,cs:100000,ps:0.01,dc:3},
+  CADJPY:{t:'Forex',pv:9.09,cs:100000,ps:0.01,dc:3},NZDJPY:{t:'Forex',pv:9.09,cs:100000,ps:0.01,dc:3},
+  EURCHF:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},GBPCHF:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  AUDCAD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},AUDNZD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  AUDCHF:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},NZDCAD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  NZDCHF:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},CADCHF:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  GBPAUD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},GBPCAD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  GBPNZD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},EURCAD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  EURAUD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},EURNZD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  USDZAR:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},USDMXN:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  USDTRY:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},USDSGD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  USDHKD:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},USDNOK:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  USDSEK:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},USDDKK:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  USDPLN:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},USDCZK:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  USDHUF:{t:'Forex',pv:10,cs:100000,ps:0.0001,dc:5},
+  XAUUSD:{t:'Metal',pv:10,cs:100,ps:0.1,dc:2},XAGUSD:{t:'Metal',pv:50,cs:5000,ps:0.001,dc:3},
+  XPTUSD:{t:'Metal',pv:1,cs:100,ps:0.1,dc:2},XPDUSD:{t:'Metal',pv:1,cs:100,ps:0.1,dc:2},
+  US30:{t:'Index',pv:1,cs:1,ps:1,dc:1},US100:{t:'Index',pv:1,cs:1,ps:0.25,dc:2},
+  US500:{t:'Index',pv:1,cs:1,ps:0.25,dc:2},UK100:{t:'Index',pv:1,cs:1,ps:1,dc:1},
+  GER40:{t:'Index',pv:1,cs:1,ps:1,dc:1},JPN225:{t:'Index',pv:1,cs:1,ps:1,dc:1},
+  AUS200:{t:'Index',pv:1,cs:1,ps:1,dc:1},FRA40:{t:'Index',pv:1,cs:1,ps:1,dc:1},
+  BTCUSD:{t:'Crypto',pv:1,cs:1,ps:1,dc:2},ETHUSD:{t:'Crypto',pv:1,cs:1,ps:0.01,dc:2},
+  BNBUSD:{t:'Crypto',pv:1,cs:1,ps:0.01,dc:2},XRPUSD:{t:'Crypto',pv:1,cs:1,ps:0.0001,dc:4},
+  SOLUSD:{t:'Crypto',pv:1,cs:1,ps:0.001,dc:3},ADAUSD:{t:'Crypto',pv:1,cs:1,ps:0.0001,dc:4},
+  DOTUSD:{t:'Crypto',pv:1,cs:1,ps:0.001,dc:3},LTCUSD:{t:'Crypto',pv:1,cs:1,ps:0.01,dc:2},
+  LINKUSD:{t:'Crypto',pv:1,cs:1,ps:0.001,dc:3},AVAXUSD:{t:'Crypto',pv:1,cs:1,ps:0.001,dc:3},
+  MATICUSD:{t:'Crypto',pv:1,cs:1,ps:0.0001,dc:4},DOGEUSD:{t:'Crypto',pv:1,cs:1,ps:0.0001,dc:4},
+  UNIUSD:{t:'Crypto',pv:1,cs:1,ps:0.001,dc:3},ATOMUSD:{t:'Crypto',pv:1,cs:1,ps:0.001,dc:3},
+  NEARUSD:{t:'Crypto',pv:1,cs:1,ps:0.001,dc:3},
+  USOIL:{t:'Commodity',pv:10,cs:1000,ps:0.01,dc:2},UKOIL:{t:'Commodity',pv:10,cs:1000,ps:0.01,dc:2},
+  NATGAS:{t:'Commodity',pv:10,cs:10000,ps:0.001,dc:3}
+};
+
+const TICKERS=[
+  {s:'XAUUSD',p:'3284.50',c:'+0.42%',up:true},{s:'EURUSD',p:'1.0862',c:'-0.11%',up:false},
+  {s:'BTCUSD',p:'96,420',c:'+1.87%',up:true},{s:'GBPUSD',p:'1.2741',c:'+0.08%',up:true},
+  {s:'US100',p:'19,284',c:'-0.33%',up:false},{s:'USOIL',p:'78.42',c:'+0.61%',up:true},
+  {s:'USDJPY',p:'151.38',c:'+0.15%',up:true},{s:'ETHUSD',p:'3,182',c:'+2.14%',up:true},
+  {s:'GER40',p:'18,642',c:'-0.22%',up:false},{s:'XAGUSD',p:'32.18',c:'+0.73%',up:true}
+];
+
+function buildTicker(){
+  const t=document.getElementById('ticker-inner');
+  t.innerHTML=[...TICKERS,...TICKERS].map(x=>`<span class="tick-item">${x.s} <span>${x.p}</span> <span class="${x.up?'tup':'tdn'}">${x.c}</span></span>`).join('');
+}
+buildTicker();
+
+// ─── HAMBURGER MENU ───
+function toggleMenu(){
+  const btn=document.getElementById('hmenu-btn');
+  const dd=document.getElementById('hmenu-dropdown');
+  btn.classList.toggle('open');
+  dd.classList.toggle('open');
+}
+document.addEventListener('click',function(e){
+  const wrap=document.getElementById('hmenu-wrap');
+  if(wrap&&!wrap.contains(e.target)){
+    document.getElementById('hmenu-btn').classList.remove('open');
+    document.getElementById('hmenu-dropdown').classList.remove('open');
+  }
+});
+
+// ─── PAGE NAV ───
+const PAGE_LABELS={
+  lot:{icon:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',name:'Lot Calculator',badge:true},
+  exp:{icon:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>',name:'Expectancy',badge:false},
+  ls:{icon:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',name:'Losing Streaks',badge:false}
+};
+function showPage(p){
+  ['lot','exp','ls'].forEach(id=>{
+    document.getElementById('page-'+id).classList.toggle('active',id===p);
+    const item=document.getElementById('nav-'+id);
+    if(item) item.classList.toggle('active-page',id===p);
+  });
+  // Update label
+  const lbl=PAGE_LABELS[p];
+  document.getElementById('hmenu-page-label').innerHTML=lbl.icon+' '+lbl.name+(lbl.badge?' <span class="nav-tab-badge">Live</span>':'');
+  // Close menu
+  document.getElementById('hmenu-btn').classList.remove('open');
+  document.getElementById('hmenu-dropdown').classList.remove('open');
+  // No auto-calculate on page switch — user must press Calculate button
+}
+
+// ─── LOT CALCULATOR ───
+let dir='BUY';
+let rrSelected=2;
+
+function buildRR(){
+  const g=document.getElementById('rr-grid');
+  g.innerHTML='';
+  for(let i=1;i<=10;i++){
+    const b=document.createElement('button');
+    b.className='rr-btn'+(i===rrSelected?' on':'');
+    b.textContent='1:'+i;
+    b.onclick=(()=>{const v=i;return()=>{rrSelected=v;buildRR();}})();
+    g.appendChild(b);
+  }
+}
+buildRR();
+
+function doCalculate(){
+  if(!spendCredit()) return;
+  recalc(true);
+}
+function doCalculateExp(){
+  if(!spendCredit()) return;
+  runExp(true);
+}
+function doCalculateLS(){
+  if(!spendCredit()) return;
+  calcLS(true);
+}
+
+function setDir(d){
+  dir=d;
+  document.getElementById('btn-buy').className='dir-btn buy'+(d==='BUY'?' on':'');
+  document.getElementById('btn-sell').className='dir-btn sell'+(d==='SELL'?' on':'');
+}
+
+function f(n,d){return parseFloat(n).toFixed(d!=null?d:2)}
+function fp(n){return '$'+f(n,2)}
+function fk(n){return n>=1000?'$'+f(n/1000,1)+'k':fp(n)}
+
+function drawBars(bal,risk,profit){
+  const c=document.getElementById('bars');c.innerHTML='';
+  const net=bal-risk+profit;
+  const items=[
+    {l:'Balance',v:bal,color:'#1A6DB5'},
+    {l:'Risk',v:risk,color:'#C0282A'},
+    {l:'TP Profit',v:profit,color:'#0E7A4A'},
+    {l:'Net P&L',v:net,color:'#C47F17'}
+  ];
+  const mx=Math.max(...items.map(i=>i.v));
+  items.forEach(i=>{
+    const h=Math.max(10,Math.round((i.v/mx)*78));
+    const d=document.createElement('div');d.className='bar-col';
+    d.innerHTML=`<span class="bar-v">${fk(i.v)}</span><div class="bar-b" style="height:${h}px;background:${i.color};opacity:0.9;border-radius:6px 6px 0 0"></div><span class="bar-l">${i.l}</span>`;
+    c.appendChild(d);
+  });
+}
+
+function buildTPTable(ent,slP,a,aRisk,bal,lot){
+  const tbody=document.getElementById('tp-table-body');
+  tbody.innerHTML='';
+  for(let rr=1;rr<=10;rr++){
+    const tpDelta=slP*a.ps*rr;
+    const tpPx=dir==='BUY'?ent+tpDelta:ent-tpDelta;
+    const prof=aRisk*rr;
+    const retPct=(prof/bal)*100;
+    const isSelected=rr===rrSelected;
+    const tr=document.createElement('tr');
+    if(isSelected) tr.className='highlight';
+    tr.innerHTML=`
+      <td class="tp-rr">1 : ${rr}${isSelected?' ◀':''}</td>
+      <td class="tp-price-cell">${f(tpPx,a.dc)}</td>
+      <td>${slP*rr} pips</td>
+      <td class="tp-profit-cell">${fp(prof)}</td>
+      <td>${f(retPct,2)}%</td>
+    `;
+    tbody.appendChild(tr);
+  }
+}
+
+function recalc(noCharge){if(!noCharge && !spendCredit())return;
+  const sym=document.getElementById('asset').value;
+  const a=ASSETS[sym];
+  const bal=parseFloat(document.getElementById('balance').value)||0;
+  const rPct=parseFloat(document.getElementById('risk').value)||0;
+  const slP=parseFloat(document.getElementById('sl_pips').value)||0;
+  const ent=parseFloat(document.getElementById('entry').value)||0;
+
+  document.getElementById('type-chip').textContent=a.t;
+  const pipV001=a.pv*0.01;
+  const rDol=bal*rPct/100;
+  const lotRaw=rDol/(slP*a.pv);
+  const lot=Math.max(0.01,Math.round(lotRaw/0.01)*0.01);
+  const aRisk=lot*slP*a.pv;
+  const aRiskPct=(aRisk/bal)*100;
+  const prof=aRisk*rrSelected;
+  const minR=(pipV001*slP/bal)*100;
+  const slDelta=slP*a.ps;
+  const tpDelta=slP*a.ps*rrSelected;
+  const slPx=dir==='BUY'?ent-slDelta:ent+slDelta;
+  const tpPx=dir==='BUY'?ent+tpDelta:ent-tpDelta;
+
+  document.getElementById('lot-out').textContent=f(lot,3);
+  const ok=rPct>=minR;
+  document.getElementById('status-tag').className='status-tag '+(ok?'ok':'warn');
+  document.getElementById('status-text').textContent=ok
+    ?`OK — Lot ${f(lot,3)} | Risk ${fp(aRisk)} (${f(aRiskPct,2)}%)`
+    :`Min ${f(minR,2)}% needed for 0.01 lot`;
+
+  document.getElementById('intended-risk').textContent=fp(rDol);
+  document.getElementById('actual-risk').textContent=fp(aRisk);
+  document.getElementById('max-profit').textContent=fp(prof);
+  document.getElementById('pip-val-d').textContent='$'+f(a.pv,2);
+  document.getElementById('min-risk-d').textContent=f(minR,2)+'%';
+  document.getElementById('pip-size-d').textContent=a.ps;
+  document.getElementById('contract-d').textContent=a.cs.toLocaleString();
+
+  document.getElementById('sl-price').textContent=f(slPx,a.dc);
+  document.getElementById('sl-sub').textContent=slP+' pips from entry';
+  document.getElementById('sl-pnl').textContent='Max Loss: '+fp(aRisk);
+  document.getElementById('tp-price').textContent=f(tpPx,a.dc);
+  document.getElementById('tp-sub').textContent=(slP*rrSelected)+' pips from entry';
+  document.getElementById('tp-pnl').textContent='Max Profit: '+fp(prof);
+  document.getElementById('rr-tag').textContent='(1:'+rrSelected+')';
+  document.getElementById('rr-pill').textContent='RR  1 : '+rrSelected;
+  document.getElementById('selected-rr-label').textContent='Selected: 1:'+rrSelected;
+  document.getElementById('summary-txt').textContent=`Balance ${fp(bal)} | Risk ${fp(aRisk)} (${f(aRiskPct,2)}%) | Profit ${fp(prof)}`;
+  document.getElementById('ftr-asset').textContent=`${sym} · ${a.t} · 68+ pairs`;
+
+  buildTPTable(ent,slP,a,aRisk,bal,lot);
+  drawBars(bal,aRisk,prof);
+}
+// No auto-calculate on load — user must press Calculate button
+
+// ─── EXPECTANCY ───
+function runExp(noCharge){if(!noCharge && !spendCredit())return;
+  const bal=parseFloat(document.getElementById('exp-bal').value)||70;
+  const wr=parseFloat(document.getElementById('exp-wr').value)/100;
+  const rr=parseFloat(document.getElementById('exp-rr').value);
+  const riskPct=parseFloat(document.getElementById('exp-risk').value)/100;
+  const tc=parseInt(document.getElementById('exp-tc').value);
+  let b=bal, peak=bal, maxDD=0;
+  const trades=[], equity=[bal];
+  for(let i=0;i<tc;i++){
+    const win=Math.random()<wr;
+    const pnl=win ? b*riskPct*rr : -b*riskPct;
+    const pre=b; b+=pnl;
+    if(b>peak) peak=b;
+    const dd=peak>0?(peak-b)/peak:0;
+    if(dd>maxDD) maxDD=dd;
+    trades.push({n:i+1,win,pre,pnl,after:b,dd});
+    equity.push(b);
+  }
+  const profit=b-bal;
+  const ret=bal>0?profit/bal:0;
+  const exp=(wr*(rr*riskPct))-((1-wr)*riskPct);
+  const minWR=1/(1+rr);
+  const fp2=n=>(n>=0?'$':'-$')+Math.abs(n).toFixed(2);
+  document.getElementById('exp-r-bal').textContent='$'+b.toFixed(2);
+  document.getElementById('exp-r-bal').className='res-val '+(b>=bal?'pos':'neg');
+  document.getElementById('exp-r-profit').textContent=fp2(profit);
+  document.getElementById('exp-r-profit').className='res-val '+(profit>=0?'pos':'neg');
+  document.getElementById('exp-r-ret').textContent=(ret*100).toFixed(1)+'%';
+  document.getElementById('exp-r-ret').className='res-val '+(ret>=0?'pos':'neg');
+  document.getElementById('exp-r-dd').textContent='-'+(maxDD*100).toFixed(1)+'%';
+  document.getElementById('exp-r-exp').textContent=exp.toFixed(4);
+  document.getElementById('exp-r-exp').className='res-val '+(exp>=0?'gold':'neg');
+  document.getElementById('exp-r-minwr').textContent=(minWR*100).toFixed(1)+'%';
+  document.getElementById('exp-rr-pill').textContent='RR '+rr+':1';
+  document.getElementById('exp-trade-count').textContent=tc+' Trades';
+  const body=document.getElementById('exp-sim-body');
+  body.innerHTML=trades.map(t=>`
+    <div class="sim-row">
+      <span class="sim-cell">${t.n}</span>
+      <span class="sim-cell ${t.win?'win':'loss'}">${t.win?'WIN':'LOSS'}</span>
+      <span class="sim-cell">$${t.pre.toFixed(2)}</span>
+      <span class="sim-cell ${t.pnl>=0?'pos':'neg'}">${t.pnl>=0?'+':''} $${Math.abs(t.pnl).toFixed(2)}</span>
+      <span class="sim-cell">$${t.after.toFixed(2)}</span>
+      <span class="sim-cell ${t.dd>0.05?'neg':''}">${t.dd>0?'-'+(t.dd*100).toFixed(1)+'%':'—'}</span>
+    </div>`).join('');
+  drawEquityChart(equity, bal);
+}
+
+function drawEquityChart(equity, startBal){
+  const canvas=document.getElementById('equity-canvas');
+  const parent=canvas.parentElement;
+  canvas.width=parent.offsetWidth||600;
+  canvas.height=parent.offsetHeight||200;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const W=canvas.width, H=canvas.height;
+  const pad={t:10,r:16,b:24,l:54};
+  const iW=W-pad.l-pad.r, iH=H-pad.t-pad.b;
+  const mn=Math.min(...equity), mx=Math.max(...equity);
+  const range=mx-mn||1;
+  const toY=v=>pad.t+iH-(((v-mn)/range)*iH);
+  const toX=i=>pad.l+i*((iW)/(equity.length-1));
+  ctx.strokeStyle='rgba(208,218,232,0.6)';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=pad.t+i*(iH/4);
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+    const val=mx-(i*(range/4));
+    ctx.fillStyle='#7A8FA6';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='right';
+    ctx.fillText('$'+val.toFixed(0),pad.l-4,y+3);
+  }
+  const baseY=toY(startBal);
+  ctx.strokeStyle='rgba(196,127,23,0.3)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(pad.l,baseY);ctx.lineTo(W-pad.r,baseY);ctx.stroke();
+  ctx.setLineDash([]);
+  const grad=ctx.createLinearGradient(0,pad.t,0,H-pad.b);
+  const isUp=equity[equity.length-1]>=startBal;
+  grad.addColorStop(0,isUp?'rgba(14,122,74,0.18)':'rgba(192,40,42,0.15)');
+  grad.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.beginPath();
+  ctx.moveTo(toX(0),toY(equity[0]));
+  equity.forEach((v,i)=>{if(i>0)ctx.lineTo(toX(i),toY(v));});
+  ctx.lineTo(toX(equity.length-1),H-pad.b);
+  ctx.lineTo(toX(0),H-pad.b);
+  ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(toX(0),toY(equity[0]));
+  equity.forEach((v,i)=>{if(i>0)ctx.lineTo(toX(i),toY(v));});
+  ctx.strokeStyle=isUp?'#0E7A4A':'#C0282A';ctx.lineWidth=2;ctx.stroke();
+}
+
+// ─── PDF DOWNLOAD ───
+function downloadExpPDF(){
+  const bal=parseFloat(document.getElementById('exp-bal').value)||0;
+  const wr=parseFloat(document.getElementById('exp-wr').value);
+  const rr=parseFloat(document.getElementById('exp-rr').value);
+  const riskPct=parseFloat(document.getElementById('exp-risk').value);
+  const tc=parseInt(document.getElementById('exp-tc').value);
+
+  const finalBal=document.getElementById('exp-r-bal').textContent;
+  const profit=document.getElementById('exp-r-profit').textContent;
+  const ret=document.getElementById('exp-r-ret').textContent;
+  const dd=document.getElementById('exp-r-dd').textContent;
+  const exp=document.getElementById('exp-r-exp').textContent;
+  const minWR=document.getElementById('exp-r-minwr').textContent;
+
+  const rows=document.querySelectorAll('#exp-sim-body .sim-row');
+  let tradeRows='';
+  rows.forEach(row=>{
+    const cells=row.querySelectorAll('.sim-cell');
+    const isWin=cells[1].classList.contains('win');
+    const isPosP=cells[3].classList.contains('pos');
+    tradeRows+=`<tr style="background:${isWin?'#f0faf5':'#fff5f5'}">
+      <td>${cells[0].textContent}</td>
+      <td style="color:${isWin?'#0E7A4A':'#C0282A'};font-weight:700">${cells[1].textContent}</td>
+      <td>${cells[2].textContent}</td>
+      <td style="color:${isPosP?'#0E7A4A':'#C0282A'};font-weight:600">${cells[3].textContent}</td>
+      <td>${cells[4].textContent}</td>
+      <td style="color:#C0282A">${cells[5].textContent}</td>
+    </tr>`;
+  });
+
+  const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+
+  const html=`<!DOCTYPE html><html>
+<head><meta charset="UTF-8">
+<title>Expectancy Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#0F1923;padding:40px;font-size:13px;line-height:1.5}
+  .logo-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .logo-box{width:40px;height:40px;background:linear-gradient(135deg,#E09420,#8B5A0A);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .logo-box svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
+  h1{font-size:22px;font-weight:800;color:#0F1923;letter-spacing:-0.5px}
+  h1 span{color:#E09420}
+  .sub{font-size:10px;color:#7A8FA6;font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+  .divider{border:none;border-top:2px solid #F9DFA0;margin:18px 0}
+  .section-title{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7A8FA6;font-weight:700;font-family:'JetBrains Mono',monospace;margin-bottom:12px}
+  .settings-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+  .sbox{background:#F5F8FC;border:1px solid #D0DAE8;border-radius:10px;padding:12px 14px}
+  .sval{font-size:20px;font-weight:800;font-family:'JetBrains Mono',monospace;color:#E09420;line-height:1;margin-bottom:3px}
+  .slbl{font-size:9px;color:#7A8FA6;text-transform:uppercase;letter-spacing:0.6px;font-weight:700}
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+  .rbox{border-radius:10px;padding:13px 15px;border:1px solid #D0DAE8}
+  .rval{font-size:20px;font-weight:800;font-family:'JetBrains Mono',monospace;margin-bottom:3px}
+  .rval.pos{color:#0E7A4A}.rval.neg{color:#C0282A}.rval.gold{color:#E09420}.rval.blue{color:#1A6DB5}
+  .rlbl{font-size:9px;color:#7A8FA6;text-transform:uppercase;letter-spacing:0.6px;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{background:#F5F8FC;padding:9px 10px;font-size:10px;color:#4A5A6E;text-transform:uppercase;letter-spacing:0.5px;font-weight:700;border-bottom:1.5px solid #D0DAE8;text-align:left}
+  td{padding:7px 10px;border-bottom:1px solid #EAF0F7;font-family:'JetBrains Mono',monospace}
+  .footer{margin-top:24px;padding-top:14px;border-top:1px solid #D0DAE8;display:flex;justify-content:space-between;font-size:10px;color:#7A8FA6;font-family:'JetBrains Mono',monospace}
+</style>
+</head>
+<body>
+  <div class="logo-row">
+    <div class="logo-box"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+    <div>
+      <h1>Lot Size Calculator <span>Pro</span></h1>
+      <div class="sub">Expectancy Simulation Report</div>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <div class="section-title">Simulation Settings</div>
+  <div class="settings-grid">
+    <div class="sbox"><div class="sval">$${bal.toFixed(0)}</div><div class="slbl">Account Balance</div></div>
+    <div class="sbox"><div class="sval">${wr}%</div><div class="slbl">Win Rate</div></div>
+    <div class="sbox"><div class="sval">${rr}:1</div><div class="slbl">Reward : Risk</div></div>
+    <div class="sbox"><div class="sval">${riskPct}%</div><div class="slbl">Risk Per Trade</div></div>
+    <div class="sbox"><div class="sval">${tc}</div><div class="slbl">Trade Count</div></div>
+  </div>
+
+  <div class="section-title">Simulation Results</div>
+  <div class="res-grid">
+    <div class="rbox"><div class="rval gold">${finalBal}</div><div class="rlbl">Final Balance</div></div>
+    <div class="rbox"><div class="rval ${profit.startsWith('-')||profit.startsWith('−')?'neg':'pos'}">${profit}</div><div class="rlbl">Total Profit</div></div>
+    <div class="rbox"><div class="rval ${ret.startsWith('-')?'neg':'blue'}">${ret}</div><div class="rlbl">Return %</div></div>
+    <div class="rbox"><div class="rval neg">${dd}</div><div class="rlbl">Max Drawdown</div></div>
+    <div class="rbox"><div class="rval ${parseFloat(exp)>=0?'gold':'neg'}">${exp}</div><div class="rlbl">Expectancy</div></div>
+    <div class="rbox"><div class="rval blue">${minWR}</div><div class="rlbl">Min Win Rate Needed</div></div>
+  </div>
+
+  <div class="section-title">Trade Log (${tc} Trades)</div>
+  <table>
+    <thead><tr><th>#</th><th>Result</th><th>Pre-Balance</th><th>P&L</th><th>After-Balance</th><th>Drawdown</th></tr></thead>
+    <tbody>${tradeRows}</tbody>
+  </table>
+
+  <div class="footer">
+    <span>⚡ Lot Size Calculator Pro — Forex & Crypto Risk Manager</span>
+    <span>Generated: ${date}</span>
+  </div>
+</body></html>`;
+
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const w=window.open(url,'_blank');
+  if(w){
+    w.onload=()=>{
+      setTimeout(()=>{ w.print(); },300);
+    };
+  }
+}
+
+// ─── LOSING STREAKS ───
+const LS_RATES=[0.30,0.35,0.40,0.45,0.50,0.55,0.60,0.65,0.70,0.75,0.80,0.85,0.90,0.95,0.99];
+function lsStreak(wr,ss){
+  if(wr>=1) return 1;
+  return Math.max(1,Math.round(Math.log(ss)/Math.log(1/(1-wr))));
+}
+function calcLS(noCharge){if(!noCharge && !spendCredit())return;
+  const wr=parseFloat(document.getElementById('ls-wr').value)/100;
+  const ss=parseFloat(document.getElementById('ls-ss').value);
+  const streak=lsStreak(wr,ss);
+  document.getElementById('ls-streak').textContent=streak;
+  document.getElementById('ls-streak-sub').innerHTML=
+    `At ${Math.round(wr*100)}% win rate with ${Number(ss).toLocaleString()} trades, expect up to <strong>${streak}</strong> consecutive losses. Prepare your risk management accordingly.`;
+  const drop10=((1-Math.pow(0.9,streak))*100).toFixed(0);
+  const drop2=((1-Math.pow(0.98,streak))*100).toFixed(0);
+  document.getElementById('ls-warn-streak').textContent=streak;
+  document.getElementById('ls-warn-drop').textContent=drop10+'%';
+  document.getElementById('ls-warn-drop2').textContent=drop2+'%';
+  const tbody=document.getElementById('ls-table-body');
+  tbody.innerHTML=LS_RATES.map(r=>{
+    const s=lsStreak(r,ss);
+    const dd2=((1-Math.pow(0.98,s))*100).toFixed(1);
+    const dd5=((1-Math.pow(0.95,s))*100).toFixed(1);
+    const isActive=Math.round(r*100)===Math.round(wr*100);
+    let badge;
+    if(r>=0.65) badge='low';
+    else if(r>=0.45) badge='med';
+    else badge='hi';
+    const levels={'low':'Low Risk','med':'Medium','hi':'High Risk'};
+    return `<tr class="${isActive?'highlight-row':''}">
+      <td style="font-weight:${isActive?700:400}">${Math.round(r*100)}%</td>
+      <td style="font-weight:700;color:${isActive?'var(--g2)':'var(--tx)'}">${s} losses</td>
+      <td><span class="ls-badge ${badge}">${levels[badge]}</span></td>
+      <td style="color:var(--rd)">-${dd2}%</td>
+      <td style="color:var(--rd)">-${dd5}%</td>
+    </tr>`;
+  }).join('');
+}
+// ══════════════════════════════════════════════
+//  AUTH + CREDIT SYSTEM
+// ══════════════════════════════════════════════
+
+const ADMIN_PASSWORD = 'LotSizePro@Admin2024';
+const CREDIT_PER_CALC = 5;
+const FREE_CREDITS = 30;
+const SIGNUP_CREDITS = 50;
+
+// ── Storage helpers ──
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('lsp_users')||'[]'); }catch(e){return[];} }
+function saveUsers(u){ localStorage.setItem('lsp_users',JSON.stringify(u)); }
+function getCurrentUser(){ try{ return JSON.parse(localStorage.getItem('lsp_current')||'null'); }catch(e){return null;} }
+function setCurrentUser(u){ if(u) localStorage.setItem('lsp_current',JSON.stringify(u)); else localStorage.removeItem('lsp_current'); }
+function updateUserCredits(email, credits, calcs){
+  const users = getUsers();
+  const idx = users.findIndex(u=>u.email===email);
+  if(idx>-1){ users[idx].credits=credits; users[idx].calcs=calcs; saveUsers(users); }
+  const cur = getCurrentUser();
+  if(cur && cur.email===email){ cur.credits=credits; cur.calcs=calcs; setCurrentUser(cur); }
+}
+
+// ── Boot: check if logged in ──
+function authBoot(){
+  const u = getCurrentUser();
+  if(u){
+    closeAuthOverlay();
+    showCreditHud(u);
+  } else {
+    // Guest user: 30 free credits daily via localStorage (resets each day)
+    const today = new Date().toDateString();
+    const savedDay = localStorage.getItem('lsp_guest_day');
+    if(savedDay !== today){
+      // New day — reset guest credits
+      localStorage.setItem('lsp_guest_day', today);
+      localStorage.setItem('lsp_guest_credits', '30');
+      localStorage.setItem('lsp_guest_calcs', '0');
+    }
+    if(localStorage.getItem('lsp_guest_credits') === null){
+      localStorage.setItem('lsp_guest_credits', '30');
+      localStorage.setItem('lsp_guest_calcs', '0');
+    }
+    // Let guest use the calculator — hide auth overlay
+    closeAuthOverlay();
+    showGuestHud();
+  }
+}
+
+function closeAuthOverlay(){
+  document.getElementById('auth-overlay').style.display='none';
+}
+
+// ── Show forms ──
+function showSignup(){
+  document.getElementById('auth-login-form').style.display='none';
+  document.getElementById('auth-signup-form').style.display='block';
+  document.getElementById('signup-err').style.display='none';
+}
+function showLogin(){
+  document.getElementById('auth-signup-form').style.display='none';
+  document.getElementById('auth-login-form').style.display='block';
+  document.getElementById('login-err').style.display='none';
+}
+function showSignupFromCredits(){
+  document.getElementById('credits-overlay').classList.remove('show');
+  document.getElementById('auth-overlay').style.display='flex';
+  showSignup();
+}
+function showLoginFromCredits(){
+  document.getElementById('credits-overlay').classList.remove('show');
+  document.getElementById('auth-overlay').style.display='flex';
+  showLogin();
+}
+
+// ── Login ──
+function doLogin(){
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-err');
+  errEl.style.display='none';
+  if(!email||!pass){ errEl.textContent='Email aur password dono zaruri hain.'; errEl.style.display='block'; return; }
+  const users = getUsers();
+  const user = users.find(u=>u.email===email && u.password===btoa(pass));
+  if(!user){ errEl.textContent='Email ya password galat hai.'; errEl.style.display='block'; return; }
+  setCurrentUser(user);
+  closeAuthOverlay();
+  showCreditHud(user);
+}
+
+// ── Signup ──
+function doSignup(){
+  const name  = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('signup-pass').value;
+  const errEl = document.getElementById('signup-err');
+  errEl.style.display='none';
+  if(!name||!email||!pass){ errEl.textContent='Sab fields bharna zaruri hain.'; errEl.style.display='block'; return; }
+  if(pass.length<6){ errEl.textContent='Password kam az kam 6 characters ka hona chahiye.'; errEl.style.display='block'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ errEl.textContent='Sahi email address likhein.'; errEl.style.display='block'; return; }
+  const users = getUsers();
+  if(users.find(u=>u.email===email)){ errEl.textContent='Yeh email pehle se registered hai. Login karein.'; errEl.style.display='block'; return; }
+  const newUser = {
+    id: Date.now().toString(),
+    name, email,
+    password: btoa(pass),
+    credits: SIGNUP_CREDITS,
+    calcs: 0,
+    source: 'signup',
+    joined: new Date().toLocaleDateString('en-PK',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
+  };
+  users.push(newUser);
+  saveUsers(users);
+  setCurrentUser(newUser);
+  closeAuthOverlay();
+  showCreditHud(newUser);
+}
+
+// ── Credit HUD ──
+function showCreditHud(user){
+  const hud = document.getElementById('credit-hud');
+  if(!hud) return;
+  updateHud(user.credits);
+  hud.classList.add('show');
+}
+function updateHud(credits){
+  const numEl = document.getElementById('chud-credits-num');
+  if(numEl) numEl.textContent = credits;
+}
+function doLogout(){
+  setCurrentUser(null);
+  location.reload();
+}
+
+// ── Guest HUD ──
+function showGuestHud(){
+  const hud = document.getElementById('credit-hud');
+  if(!hud) return;
+  const gCredits = parseInt(localStorage.getItem('lsp_guest_credits')||'30');
+  // Change logout button to "Sign Up" for guests
+  const logoutBtn = hud.querySelector('.chud-logout');
+  if(logoutBtn){ logoutBtn.textContent='Sign Up Free'; logoutBtn.onclick=showGuestSignupPrompt; }
+  updateHud(gCredits);
+  hud.classList.add('show');
+}
+function updateGuestHud(credits){
+  updateHud(credits);
+}
+function showGuestCreditsExhausted(){
+  document.querySelector('.credits-heading').textContent = 'Free Credits Exhausted!';
+  document.querySelector('.credits-desc').textContent = 'You have used all 30 free credits for today. Sign up and get 50 free credits — plus 30 free every day!';
+  document.querySelector('.credits-highlight').innerHTML = '<strong>🎁 50 Free Credits</strong> — Sign up now and get 50 credits completely free!';
+  document.querySelector('.credits-btn').textContent = 'Sign Up — 50 Credits Free';
+  document.querySelector('.credits-btn').onclick = showSignupFromCredits;
+  document.getElementById('credits-overlay').classList.add('show');
+}
+function showGuestSignupPrompt(){
+  document.getElementById('auth-overlay').style.display='flex';
+  showSignup();
+}
+
+// ── Credit Check before calculation ──
+function spendCredit(){
+  const u = getCurrentUser();
+  if(u){
+    // Logged-in user
+    if(u.credits < CREDIT_PER_CALC){
+      document.getElementById('credits-overlay').classList.add('show');
+      return false;
+    }
+    u.credits -= CREDIT_PER_CALC;
+    u.calcs   += 1;
+    updateUserCredits(u.email, u.credits, u.calcs);
+    setCurrentUser(u);
+    updateHud(u.credits);
+    return true;
+  } else {
+    // Guest user
+    let gCredits = parseInt(localStorage.getItem('lsp_guest_credits')||'30');
+    let gCalcs   = parseInt(localStorage.getItem('lsp_guest_calcs')||'0');
+    if(gCredits < CREDIT_PER_CALC){
+      // Show signup overlay instead of generic credits overlay
+      showGuestCreditsExhausted();
+      return false;
+    }
+    gCredits -= CREDIT_PER_CALC;
+    gCalcs   += 1;
+    localStorage.setItem('lsp_guest_credits', gCredits.toString());
+    localStorage.setItem('lsp_guest_calcs', gCalcs.toString());
+    updateGuestHud(gCredits);
+    return true;
+  }
+}
+
+// ── Admin ──
+function openAdmin(){
+  document.getElementById('admin-overlay').classList.add('show');
+  document.getElementById('adm-login-screen').style.display='flex';
+  document.getElementById('adm-dashboard').style.display='none';
+  document.getElementById('adm-pass-input').value='';
+  document.getElementById('adm-login-err').textContent='';
+}
+function closeAdmin(){
+  document.getElementById('admin-overlay').classList.remove('show');
+}
+function checkAdminPass(){
+  const p = document.getElementById('adm-pass-input').value;
+  if(p===ADMIN_PASSWORD){
+    document.getElementById('adm-login-screen').style.display='none';
+    document.getElementById('adm-dashboard').style.display='flex';
+    renderAdminDashboard();
+  } else {
+    document.getElementById('adm-login-err').textContent='Wrong password. Try again.';
+  }
+}
+function renderAdminDashboard(){
+  const users = getUsers();
+  // Stats
+  const statsEl = document.getElementById('adm-stats');
+  const totalCalcs = users.reduce((a,u)=>a+u.calcs,0);
+  const totalCredits = users.reduce((a,u)=>a+u.credits,0);
+  statsEl.innerHTML = `
+    <div class="adm-stat"><div class="adm-stat-val">${users.length}</div><div class="adm-stat-lbl">Total Users</div></div>
+    <div class="adm-stat"><div class="adm-stat-val">${totalCalcs}</div><div class="adm-stat-lbl">Total Calculations</div></div>
+    <div class="adm-stat"><div class="adm-stat-val">${totalCredits}</div><div class="adm-stat-lbl">Credits Remaining</div></div>
+    <div class="adm-stat"><div class="adm-stat-val">${users.filter(u=>u.credits>0).length}</div><div class="adm-stat-lbl">Active Users</div></div>
+  `;
+  // Table
+  const tbody = document.getElementById('adm-users-body');
+  if(!users.length){
+    tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:32px;color:#8B949E">Abhi koi user register nahi hua.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = users.map((u,i)=>{
+    const pct = Math.max(4, Math.round((u.credits/SIGNUP_CREDITS)*100));
+    const badge = u.credits>0 ? '<span class="adm-badge signup">Active</span>' : '<span class="adm-badge empty">Credits 0</span>';
+    return `<tr>
+      <td style="color:#8B949E">${i+1}</td>
+      <td style="font-weight:600;color:#E6EDF3">${u.name}</td>
+      <td style="color:#8B949E">${u.email}</td>
+      <td>
+        <div class="adm-credits-bar">
+          <div class="bar" style="width:${pct}px"></div>
+          <span style="color:#E09420;font-weight:700">${u.credits}</span>
+        </div>
+      </td>
+      <td style="color:#3FB950;font-weight:700">${u.calcs}</td>
+      <td>${badge}</td>
+      <td style="color:#8B949E;font-size:11px">${u.joined}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Secret admin URL trigger ──
+// Access by adding #admin-portal to URL
+function checkAdminRoute(){
+  if(window.location.hash==='#admin-portal') openAdmin();
+}
+window.addEventListener('hashchange', checkAdminRoute);
+checkAdminRoute();
+
+// ── Boot on load ──
+window.addEventListener('DOMContentLoaded', authBoot);
+
+</script>
+</body>
+</html>
